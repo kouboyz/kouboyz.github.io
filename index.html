@@ -70,7 +70,14 @@
       <ul class="flex items-center gap-6 sm:gap-8">
         <li id="product-link"><a href="#products">Products</a></li>
         <li><a href="#talks">Talks</a></li>
-        <li><button id="qr-btn" type="button" aria-label="QRコードを表示" aria-haspopup="dialog" aria-controls="qr-modal">QR</button></li>
+        <li>
+          <button id="qr-btn" type="button" aria-label="QRコードを表示" aria-haspopup="dialog" aria-controls="qr-modal" title="QRコードを表示">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+              <path fill-rule="evenodd" d="M0 0h7.5v7.5H0zM1.5 1.5V6H6V1.5zM10.5 0H18v7.5h-7.5zM12 1.5V6h4.5V1.5zM0 10.5h7.5V18H0zM1.5 12v4.5H6V12z"/>
+              <path d="M3 3h1.5v1.5H3zM13.5 3H15v1.5h-1.5zM3 13.5h1.5V15H3zM10.5 10.5H15V12h-3v3h-1.5zM16.5 10.5H18v3h-1.5zM13.5 13.5H15v3h3V18h-4.5zM10.5 16.5H12V18h-1.5z"/>
+            </svg>
+          </button>
+        </li>
       </ul>
     </nav>
   </header>
