@@ -179,6 +179,9 @@
   }
 }
 @layer utilities {
+  .visible {
+    visibility: visible;
+  }
   .sticky {
     position: sticky;
   }
@@ -191,8 +194,14 @@
   .m-auto {
     margin: auto;
   }
+  .mx-auto {
+    margin-inline: auto;
+  }
   .-my-\[7px\] {
     margin-block: calc(7px * -1);
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
   }
   .mt-1 {
     margin-top: calc(var(--spacing) * 1);
@@ -247,8 +256,14 @@
   .w-8 {
     width: calc(var(--spacing) * 8);
   }
+  .w-80 {
+    width: calc(var(--spacing) * 80);
+  }
   .w-full {
     width: 100%;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
   }
   .transform {
     transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
@@ -334,6 +349,9 @@
   }
   .text-center {
     text-align: center;
+  }
+  .text-left {
+    text-align: left;
   }
   .text-base {
     font-size: var(--text-base);
@@ -444,7 +462,7 @@
   }
   body {
     color: #1b2026;
-    font: 15px/1.7 Arial, "Noto Sans CJK JP", "Hiragino Sans", sans-serif;
+    font: 15px/1.7 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', system-ui, sans-serif;
   }
   nav {
     height: 62px;
@@ -528,6 +546,17 @@
 .social-links :is(a, button):is(:hover, :focus-visible) {
   color: #bf382b;
   background: #f2f4f6;
+}
+#talks article {
+  position: relative;
+}
+#talks h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+#talks .talk-links a {
+  position: relative;
 }
 article a {
   text-decoration: underline 1px #bfc7d1;
@@ -659,9 +688,24 @@ article a:is(:hover, :focus-visible) {
     display: none;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes tonkatsu-fall {
   from {
-    transform: translateY(-60px);
+    transform: translateY(-60px) rotate(0deg);
+    opacity: 1;
   }
   80% {
     opacity: 1;
@@ -675,7 +719,9 @@ article a:is(:hover, :focus-visible) {
   position: fixed;
   top: 0;
   pointer-events: none;
-  z-index: 50;
+  z-index: 9999;
+  line-height: 1;
+  transform: translateY(-60px);
   animation: tonkatsu-fall linear forwards;
   user-select: none;
 }

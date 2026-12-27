@@ -4,7 +4,7 @@
   html { scroll-padding-top: 78px; }
   body {
     color: #1b2026;
-    font: 15px/1.7 Arial, "Noto Sans CJK JP", "Hiragino Sans", sans-serif;
+    font: 15px/1.7 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', system-ui, sans-serif;
   }
   nav { height: 62px; }
   button:enabled { cursor: pointer; }
@@ -59,6 +59,14 @@
   color: #bf382b;
   background: #f2f4f6;
 }
+/* 登壇行の余白もタイトルと同じリンクにし、資料・動画・レポートは個別に開く。 */
+#talks article { position: relative; }
+#talks h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+#talks .talk-links a { position: relative; }
 article a {
   text-decoration: underline 1px #bfc7d1;
   text-underline-offset: 4px;
@@ -140,8 +148,18 @@ article a:is(:hover, :focus-visible) {
   nav a span { display: none; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+}
+
 @keyframes tonkatsu-fall {
-  from { transform: translateY(-60px); }
+  from { transform: translateY(-60px) rotate(0deg); opacity: 1; }
   80% { opacity: 1; }
   to { transform: translateY(110vh) rotate(540deg); opacity: 0; }
 }
@@ -149,7 +167,9 @@ article a:is(:hover, :focus-visible) {
   position: fixed;
   top: 0;
   pointer-events: none;
-  z-index: 50;
+  z-index: 9999;
+  line-height: 1;
+  transform: translateY(-60px);
   animation: tonkatsu-fall linear forwards;
   user-select: none;
 }

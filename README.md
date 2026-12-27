@@ -8,6 +8,7 @@ https://kouboyz.github.io/
 
 - HTML / JavaScript
 - [Tailwind CSS v4](https://tailwindcss.com/)
+- Zen Kaku Gothic New（Google Fonts）
 - GitHub Actions（自動デプロイ）
 
 ## ファイル構成

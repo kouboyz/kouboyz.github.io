@@ -23,7 +23,9 @@ function renderProfile(profile) {
     english.textContent = profile.name;
     heading.append(english);
   }
-  byId('qr-name').textContent = [profile.nameJa, profile.name].filter(Boolean).join(' / ');
+  byId('qr-name').textContent = profile.nameJa || profile.name;
+  byId('qr-company').textContent = profile.company || '';
+  byId('qr-role').textContent = profile.role || '';
   byId('hero-org').textContent = [profile.company, profile.role].filter(Boolean).join('　');
   byId('hero-bio').textContent = profile.bio;
 
@@ -130,7 +132,7 @@ function renderTalks(talks, articles) {
   talks.forEach((talk, index) => {
     const row = entry(talk, talk.event);
     const links = document.createElement('div');
-    links.className = 'flex flex-wrap gap-3 items-center text-[13px]';
+    links.className = 'talk-links flex flex-wrap gap-3 items-center text-[13px]';
     if (talk.slidesUrl) links.append(externalLink(talk.slidesUrl, '資料'));
     if (talk.videoUrl) links.append(externalLink(talk.videoUrl, '動画'));
     for (const report of articles.filter(article => article.talkUrl === talk.url)) {
@@ -175,27 +177,26 @@ function scrollToSection() {
   target?.scrollIntoView();
 }
 
+byId('footer-year').textContent = new Date().getFullYear();
+
 const qr = byId('qr-modal');
 byId('qr-btn').addEventListener('click', () => qr.showModal());
 qr.addEventListener('click', event => { if (event.target === qr) qr.close(); });
 
 byId('tonkatsu-btn').addEventListener('click', () => {
   const emojis = ['🍱', '🥩', '🐷', '🍚'];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    byId('tonkatsu-btn').textContent = emojis[Math.floor(Math.random() * emojis.length)];
-    return;
-  }
   for (let i = 0; i < 30; i++) {
-    const el = document.createElement('span');
-    el.className = 'tonkatsu-drop';
-    el.setAttribute('aria-hidden', 'true');
-    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-    el.style.left = Math.random() * 88 + 'vw';
-    el.style.fontSize = (1.2 + Math.random() * 1.8) + 'rem';
-    el.style.animationDuration = (1.5 + Math.random() * 2) + 's';
-    el.style.animationDelay = i * 60 + 'ms';
-    document.body.append(el);
-    el.addEventListener('animationend', () => el.remove());
+    setTimeout(() => {
+      const el = document.createElement('span');
+      el.className = 'tonkatsu-drop';
+      el.setAttribute('aria-hidden', 'true');
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (1.2 + Math.random() * 1.8) + 'rem';
+      el.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+      document.body.append(el);
+      el.addEventListener('animationend', () => el.remove());
+    }, i * 60);
   }
 });
 
@@ -212,6 +213,14 @@ async function init() {
   renderProducts(products);
   renderTalks(talks, articles);
   renderBadges(badges);
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(section => observer.observe(section));
   scrollToSection();
   window.addEventListener('hashchange', scrollToSection);
 }
