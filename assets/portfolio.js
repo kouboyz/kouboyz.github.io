@@ -17,16 +17,12 @@ function externalLink(url, content) {
 
 function renderProfile(profile) {
   const heading = document.querySelector('h1');
-  heading.textContent = profile.nameJa || profile.name;
-  if (profile.nameJa) {
-    const english = document.createElement('span');
-    english.textContent = profile.name;
-    heading.append(english);
-  }
+  heading.textContent = [profile.nameJa, profile.name].filter(Boolean).join(' / ');
+  byId('hero-company').textContent = profile.company || '';
+  byId('hero-role').textContent = profile.role || '';
   byId('qr-name').textContent = profile.nameJa || profile.name;
   byId('qr-company').textContent = profile.company || '';
   byId('qr-role').textContent = profile.role || '';
-  byId('hero-org').textContent = [profile.company, profile.role].filter(Boolean).join('　');
   byId('hero-bio').textContent = profile.bio;
 
   const labels = { github: 'GitHub', x: 'X', linkedin: 'LinkedIn', zenn: 'Zenn', qiita: 'Qiita' };

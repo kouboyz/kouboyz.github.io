@@ -35,6 +35,7 @@ https://kouboyz.github.io/
 │   └── badges.json    # 認定バッジ
 └── .github/
     └── workflows/
+        ├── ci.yml       # PR のビルドと構文チェック
         └── publish.yml  # GitHub Pages デプロイ
 ```
 
@@ -55,7 +56,7 @@ https://kouboyz.github.io/
 }
 ```
 
-初期画像は [Learn PDD Kit](https://github.com/kouboyz/learn-pdd-kit) の図版、[GH-900 Study](https://github.com/kouboyz/gh900-study) と [Copilot Context Analyzer](https://github.com/kouboyz/copilot-analyzer) の画面、[そなえて！](https://github.com/kouboyz/sonaete) のイラストをサムネイル用にレイアウトしたものです。
+サムネイルには [GH-600 Study](https://kouboyz.github.io/gh600-study/) のアイコンと学習画面、[GH-900 Study](https://kouboyz.github.io/gh900-study/) と [Copilot Context Analyzer](https://github.com/kouboyz/copilot-analyzer) の画面、[そなえて！](https://github.com/kouboyz/sonaete) のイラストを使用しています。
 
 ### talks.json
 
