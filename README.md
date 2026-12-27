@@ -24,6 +24,7 @@ https://kouboyz.github.io/
 │   ├── profile.png    # プロフィール画像
 │   ├── badge-pmp.png  # PMP バッジ画像
 │   ├── badge-cal1.png # CAL-I バッジ画像
+│   ├── badge-github-foundations.svg  # GitHub Foundations バッジ画像
 │   └── favicon.svg    # ファビコン
 ├── data/
 │   ├── profile.json   # 氏名・会社・bio・リンク
@@ -85,12 +86,15 @@ https://kouboyz.github.io/
 
 ### badges.json
 
+認定バッジは画像のみを横並びで表示します。`name` は画像の代替テキストとして使用します。
+GitHub Foundations の画像は [Microsoft Learn](https://learn.microsoft.com/en-us/media/learn/certification/badges/github-foundations.svg?branch=main) から取得しています。
+
 ```json
 {
   "name": "バッジ名",
   "issuer": "発行元",
   "badgeUrl": "バッジページURL",
-  "imageUrl": "assets/badge-xxx.png（任意・現在は資格名のみ表示）"
+  "imageUrl": "assets/badge-xxx.png"
 }
 ```
 

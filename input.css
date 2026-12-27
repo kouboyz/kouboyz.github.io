@@ -59,11 +59,11 @@
   color: #bf382b;
   background: #f2f4f6;
 }
-:is(article, #badges) a {
+article a {
   text-decoration: underline 1px #bfc7d1;
   text-underline-offset: 4px;
 }
-:is(article, #badges) a:is(:hover, :focus-visible) {
+article a:is(:hover, :focus-visible) {
   color: #bf382b;
   text-decoration-color: currentColor;
 }

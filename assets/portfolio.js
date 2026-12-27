@@ -6,12 +6,12 @@ async function loadData(name) {
   return response.json();
 }
 
-function externalLink(url, text) {
+function externalLink(url, content) {
   const link = document.createElement('a');
   link.href = url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.textContent = text;
+  link.append(content);
   return link;
 }
 
@@ -152,7 +152,13 @@ function renderTalks(talks, articles) {
 
 function renderBadges(badges) {
   for (const badge of badges) {
-    const link = externalLink(badge.badgeUrl, badge.name);
+    const icon = document.createElement('img');
+    icon.src = badge.imageUrl;
+    icon.alt = badge.name;
+    icon.width = icon.height = 48;
+    icon.className = 'size-12 object-contain';
+    const link = externalLink(badge.badgeUrl, icon);
+    link.className = 'rounded-md hover:opacity-75 focus-visible:outline-offset-4';
     link.title = badge.issuer;
     byId('badges-list').append(link);
   }
