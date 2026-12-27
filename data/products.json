@@ -1,0 +1,26 @@
+[
+  {
+    "name": "GH-600 Study",
+    "description": "Agentic AI Developer対策",
+    "url": "https://kouboyz.github.io/gh600-study/",
+    "imageUrl": "assets/products/gh600-study.webp"
+  },
+  {
+    "name": "GH-900 Study",
+    "description": "GitHub認定試験の問題集",
+    "url": "https://kouboyz.github.io/gh900-study/",
+    "imageUrl": "assets/products/gh900-study.webp"
+  },
+  {
+    "name": "Copilot Context Analyzer",
+    "description": "AIクレジット消費を可視化",
+    "url": "https://marketplace.visualstudio.com/items?itemName=kouboyz.copilot-analyzer",
+    "imageUrl": "assets/products/copilot-analyzer.webp"
+  },
+  {
+    "name": "そなえて！",
+    "description": "親子で遊んで学ぶ防災",
+    "url": "https://kouboyz.github.io/sonaete/",
+    "imageUrl": "assets/products/sonaete.webp"
+  }
+]

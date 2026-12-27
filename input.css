@@ -1,1 +1,149 @@
 @import "tailwindcss";
+
+@layer base {
+  html { scroll-padding-top: 78px; }
+  body {
+    font-family: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', system-ui, sans-serif;
+  }
+  button:enabled { cursor: pointer; }
+  a:hover, button:enabled:hover, summary:hover { color: #bf382b; }
+  nav :is(a, button) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    transition: color .15s;
+  }
+  nav button { min-width: 44px; margin-inline: -12px; }
+  h2 { @apply text-xs tracking-widest uppercase text-gray-400; }
+  section > h2 { @apply mb-8; }
+  #talks, #articles, #qr-modal { color: #1b2026; font-size: 15px; line-height: 1.7; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary span:first-child,
+  details:not([open]) summary span:last-child { display: none; }
+}
+
+.container-page {
+  --gutter: 24px;
+  max-width: 768px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+main { display: flex; flex-direction: column; gap: 72px; }
+@media (max-width: 389px) {
+  .intro h1 { font-size: calc((100vw - 48px) / 11.51); }
+}
+.social-links { margin: -11px 0 -12px -11px; }
+.social-links :is(a, button) {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  color: #333d48;
+}
+.social-links :is(a, button):is(:hover, :focus-visible) {
+  color: #bf382b;
+  background: #f2f4f6;
+}
+/* 登壇行の余白もタイトルと同じリンクにし、資料・動画・レポートは個別に開く。 */
+#talks article { position: relative; }
+#talks h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+#talks .talk-links a { position: relative; }
+article a {
+  text-decoration: underline 1px #bfc7d1;
+  text-underline-offset: 4px;
+}
+article a:is(:hover, :focus-visible) {
+  color: #bf382b;
+  text-decoration-color: currentColor;
+}
+
+#controls button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+#controls svg {
+  width: 30px;
+  padding: 5px;
+  border: 1px solid #dce1e6;
+  border-radius: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#controls button:disabled { color: #a6aeb6; opacity: .55; }
+#controls button:enabled:hover svg { background: #f3f5f7; }
+
+#rail {
+  display: flex;
+  position: relative;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: 3px;
+}
+#rail::-webkit-scrollbar { display: none; }
+#rail.has-next {
+  mask-image: linear-gradient(to right, black calc(100% - 18px), transparent);
+}
+.product {
+  flex: 0 0 calc((100% - 48px) / 4);
+  min-width: 0;
+  scroll-snap-align: start;
+  border-radius: 10px;
+  outline-offset: -2px;
+}
+.product img { height: 84px; }
+.product h3 { font-size: 14.5px; line-height: 1.35; margin: 10px 0 2px; }
+.product p { font-size: 12.5px; line-height: 1.5; }
+.product:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 764px) {
+  #rail {
+    gap: 14px;
+    margin-right: calc(-1 * var(--gutter));
+    padding-right: var(--gutter);
+    scroll-padding-right: var(--gutter);
+  }
+  .product { flex-basis: clamp(160px, 40vw, 188px); }
+  .product img { height: 80px; }
+  .product h3 { font-size: 14px; }
+  .product p { font-size: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+}
+
+@keyframes tonkatsu-fall {
+  from { transform: translateY(-60px) rotate(0deg); opacity: 1; }
+  80% { opacity: 1; }
+  to { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+}
+.tonkatsu-drop {
+  position: fixed;
+  top: 0;
+  pointer-events: none;
+  z-index: 9999;
+  line-height: 1;
+  transform: translateY(-60px);
+  animation: tonkatsu-fall linear forwards;
+  user-select: none;
+}
