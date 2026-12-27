@@ -11,7 +11,7 @@ function externalLink(url, text) {
   link.href = url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.textContent = text + ' ↗';
+  link.textContent = text;
   return link;
 }
 
@@ -29,7 +29,20 @@ function renderProfile(profile) {
 
   const labels = { github: 'GitHub', x: 'X', linkedin: 'LinkedIn', zenn: 'Zenn', qiita: 'Qiita' };
   for (const [key, url] of Object.entries(profile.links ?? {})) {
-    if (url) byId('hero-links').append(externalLink(url, labels[key] || key));
+    if (!url) continue;
+    const label = labels[key] || key;
+    const link = externalLink(url, label);
+    if (key === 'github' || key === 'x') {
+      const icon = byId('social-icon').content.firstElementChild.cloneNode(true);
+      const size = key === 'github' ? 21 : 18;
+      icon.setAttribute('width', size);
+      icon.setAttribute('height', size);
+      icon.querySelector('use').setAttribute('href', `assets/social.svg#${key}`);
+      link.replaceChildren(icon);
+      link.setAttribute('aria-label', `${label}（新しいタブで開く）`);
+      link.title = label;
+    }
+    byId('hero-links').append(link);
   }
 }
 
@@ -117,7 +130,7 @@ function renderTalks(talks, articles) {
   talks.forEach((talk, index) => {
     const row = entry(talk, talk.event);
     const links = document.createElement('div');
-    links.className = 'flex flex-wrap gap-3 items-center text-[13px] text-red-700';
+    links.className = 'flex flex-wrap gap-3 items-center text-[13px]';
     if (talk.slidesUrl) links.append(externalLink(talk.slidesUrl, '資料'));
     if (talk.videoUrl) links.append(externalLink(talk.videoUrl, '動画'));
     for (const report of articles.filter(article => article.talkUrl === talk.url)) {

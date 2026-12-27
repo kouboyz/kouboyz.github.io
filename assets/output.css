@@ -279,8 +279,8 @@
   .gap-4 {
     gap: calc(var(--spacing) * 4);
   }
-  .gap-5 {
-    gap: calc(var(--spacing) * 5);
+  .gap-px {
+    gap: 1px;
   }
   .gap-x-5 {
     column-gap: calc(var(--spacing) * 5);
@@ -371,9 +371,6 @@
   }
   .text-gray-600 {
     color: var(--color-gray-600);
-  }
-  .text-red-700 {
-    color: var(--color-red-700);
   }
   .text-white {
     color: var(--color-white);
@@ -496,6 +493,30 @@
   font-weight: normal;
   letter-spacing: normal;
   color: #58616b;
+}
+.social-links {
+  margin: -10px 0 -8px -11px;
+}
+.social-links :is(a, button) {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding-inline: 8px;
+  border-radius: 999px;
+  color: #333d48;
+}
+.social-links :is(a, button):is(:hover, :focus-visible) {
+  color: #bf382b;
+  background: #f2f4f6;
+}
+:is(article, #badges) a {
+  text-decoration: underline 1px #bfc7d1;
+  text-underline-offset: 4px;
+}
+:is(article, #badges) a:is(:hover, :focus-visible) {
+  color: #bf382b;
+  text-decoration-color: currentColor;
 }
 #controls button {
   width: 44px;
