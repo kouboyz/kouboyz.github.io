@@ -114,7 +114,7 @@ npm run watch   # ファイル変更を監視して自動ビルド
 python3 -m http.server 8080
 ```
 
-HTML、JavaScript、CSS の変更後は `npm run build` を実行し、生成した `assets/output.css` もコミットします。
+HTML、JavaScript、CSS の変更後は `npm run build` を実行します。ビルド時に `index.html` 内の CSS と JavaScript の URL にファイルの内容に応じた `?v=...` が付きます。更新後も古いファイルが使われるのを防ぐため、`assets/output.css` と `index.html` の変更を一緒にコミットしてください。
 
 ## デプロイ
 

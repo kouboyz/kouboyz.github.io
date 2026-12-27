@@ -21,4 +21,4 @@ jobs:
       - run: npm ci
       - run: node --check assets/portfolio.js
       - run: npm run build
-      - run: git diff --exit-code -- assets/output.css
+      - run: git diff --exit-code -- assets/output.css index.html
