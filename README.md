@@ -6,10 +6,8 @@ https://kouboyz.github.io/
 
 ## 技術スタック
 
-- HTML
+- HTML / JavaScript
 - [Tailwind CSS v4](https://tailwindcss.com/)
-- Font Awesome 6（アイコン）
-- Zen Kaku Gothic New（Google Fonts）
 - GitHub Actions（自動デプロイ）
 
 ## ファイル構成
@@ -19,13 +17,17 @@ https://kouboyz.github.io/
 ├── index.html
 ├── input.css          # Tailwind エントリーポイント
 ├── assets/
-│   ├── output.css     # ビルド生成物（Git管理外）
+│   ├── output.css     # npm run build で生成
+│   ├── portfolio.js   # JSON の読み込みと表示、ギャラリーの操作
+│   ├── products/      # プロダクトのサムネイル
+│   ├── qr.svg         # プロフィールサイトの QR コード
 │   ├── profile.png    # プロフィール画像
 │   ├── badge-pmp.png  # PMP バッジ画像
 │   ├── badge-cal1.png # CAL-I バッジ画像
 │   └── favicon.svg    # ファビコン
 ├── data/
 │   ├── profile.json   # 氏名・会社・bio・リンク
+│   ├── products.json  # プロダクト
 │   ├── talks.json     # 登壇情報
 │   ├── articles.json  # 公開記事
 │   └── badges.json    # 認定バッジ
@@ -36,9 +38,26 @@ https://kouboyz.github.io/
 
 ## コンテンツの更新
 
-`data/` 以下の JSON ファイルを編集するだけでコンテンツを更新できます。
+`data/` 以下の JSON ファイルでコンテンツを管理します。
+
+### products.json
+
+`assets/products/` に横長のサムネイル（推奨比率 2:1、WebP）を置き、配列の表示したい位置に項目を追加します。説明は 1 行に収まる長さが目安です。画面に収まらない場合のみ左右のボタンが表示されます。
+
+```json
+{
+  "name": "GH-900 Study",
+  "description": "GitHub認定試験の問題集",
+  "url": "https://kouboyz.github.io/gh900-study/",
+  "imageUrl": "assets/products/gh900-study.webp"
+}
+```
+
+初期画像は [Learn PDD Kit](https://github.com/kouboyz/learn-pdd-kit) の図版、[GH-900 Study](https://github.com/kouboyz/gh900-study) と [Copilot Context Analyzer](https://github.com/kouboyz/copilot-analyzer) の画面、[そなえて！](https://github.com/kouboyz/sonaete) のイラストをサムネイル用にレイアウトしたものです。
 
 ### talks.json
+
+配列の先頭 4 件を表示し、5 件目以降は「ほかの登壇」にまとめます。
 
 ```json
 {
@@ -47,11 +66,13 @@ https://kouboyz.github.io/
   "date": "YYYY-MM-DD",
   "url": "イベントページURL",
   "slidesUrl": "スライドURL（任意）",
-  "videoUrl": "動画URL（任意・存在するとアイコン表示）"
+  "videoUrl": "動画URL（任意）"
 }
 ```
 
 ### articles.json
+
+登壇レポートは `talkUrl` に `talks.json` の該当する `url` を指定すると、登壇の横に表示されます。`talkUrl` がない記事や対応する登壇がない記事は Articles に表示されます。
 
 ```json
 {
@@ -69,14 +90,15 @@ https://kouboyz.github.io/
   "name": "バッジ名",
   "issuer": "発行元",
   "badgeUrl": "バッジページURL",
-  "imageUrl": "assets/badge-xxx.png"
+  "imageUrl": "assets/badge-xxx.png（任意・現在は資格名のみ表示）"
 }
 ```
 
 ## ローカル開発
 
 ```bash
-npm install
+npm ci
+npm run build   # CSS を生成
 npm run watch   # ファイル変更を監視して自動ビルド
 ```
 
@@ -85,6 +107,8 @@ npm run watch   # ファイル変更を監視して自動ビルド
 ```bash
 python3 -m http.server 8080
 ```
+
+HTML、JavaScript、CSS の変更後は `npm run build` を実行し、生成した `assets/output.css` もコミットします。
 
 ## デプロイ
 
