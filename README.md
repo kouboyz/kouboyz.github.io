@@ -56,7 +56,7 @@ https://kouboyz.github.io/
 }
 ```
 
-サムネイルには [GH-600 Study](https://kouboyz.github.io/gh600-study/) のアイコンと学習画面、[GH-900 Study](https://kouboyz.github.io/gh900-study/) と [Copilot Context Analyzer](https://github.com/kouboyz/copilot-analyzer) の画面、[そなえて！](https://github.com/kouboyz/sonaete) のイラストを使用しています。
+サムネイルには [GH-600 Study](https://kouboyz.github.io/gh600-study/) のアイコンと学習画面、[GH-900 Study](https://kouboyz.github.io/gh900-study/) と [Copilot Context Analyzer](https://github.com/kouboyz/copilot-analyzer) の画面、[いとまる社会部](https://kouboyz.dev/itomaru/social/) と [そなえて！](https://github.com/kouboyz/sonaete) のイラストを使用しています。
 
 ### talks.json
 
