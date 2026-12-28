@@ -18,6 +18,12 @@
     "imageUrl": "assets/products/copilot-analyzer.webp"
   },
   {
+    "name": "いとまる社会部",
+    "description": "中1向け地理・歴史クイズ",
+    "url": "https://kouboyz.dev/itomaru/social/",
+    "imageUrl": "assets/products/itomaru.webp"
+  },
+  {
     "name": "そなえて！",
     "description": "親子で遊んで学ぶ防災",
     "url": "https://kouboyz.github.io/sonaete/",
